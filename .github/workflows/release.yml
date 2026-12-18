@@ -72,8 +72,8 @@ jobs:
       - name: Lint, types and tests
         run: pnpm run check
 
-      - name: Build
-        run: pnpm run build
+      - name: Build and validate package contents
+        run: pnpm run check:package
 
       - name: Changelog, version bump, commit and tag
         run: |

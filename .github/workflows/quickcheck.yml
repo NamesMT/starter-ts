@@ -33,5 +33,5 @@ jobs:
       - name: Run quickcheck
         run: pnpm run quickcheck
 
-      - name: Build
-        run: pnpm run build
+      - name: Build and validate package contents
+        run: pnpm run check:package

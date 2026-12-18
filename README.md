@@ -1,5 +1,4 @@
 <!-- eslint-disable markdown/no-multiple-h1 -->
-<!-- eslint-disable markdown/no-unused-definitions -->
 <div align="center">
 
 <h1>Starter TS</h1>
@@ -11,28 +10,20 @@
 
 # starter-ts ![TypeScript heart icon](https://img.shields.io/badge/♡-%23007ACC.svg?logo=typescript&logoColor=white)
 
-[![npm version][npm-version-src]][npm-version-href]
-[![npm downloads][npm-downloads-src]][npm-downloads-href]
 [![Codecov][codecov-src]][codecov-href]
-[![Bundlejs][bundlejs-src]][bundlejs-href]
 [![TypeDoc][TypeDoc-src]][TypeDoc-href]
 
 * [starter-ts ](#starter-ts-)
   * [Notes (remove this section when you use the template)](#notes-remove-this-section-when-you-use-the-template)
-    * [\* Do a global replace for `starter-ts` and `NamesMT`](#-do-a-global-replace-for-starter-ts-and-namesmt)
     * [\* Notable behaviors:](#-notable-behaviors)
   * [Overview](#overview)
   * [Features](#features)
-  * [Usage](#usage)
-    * [Install package](#install-package)
-    * [Import and use](#import-and-use)
+  * [Start a project](#start-a-project)
   * [Releasing](#releasing)
   * [Roadmap](#roadmap)
   * [License](#license)
 
 ## Notes (remove this section when you use the template)
-
-### * Do a global replace for `starter-ts` and `NamesMT`
 
 ### * Notable behaviors:
 
@@ -55,29 +46,21 @@ This template assumes you are using Linux, or the included Dev Container.
     with [npm trusted publishing](https://docs.npmjs.com/generating-provenance-statements)
   + [lint-staged](https://github.com/lint-staged/lint-staged) pre-commit hook
 
-## Usage
+## Start a project
 
-### Install package
+Choose **Use this template** on GitHub and clone your new repository. The npm package named `starter-ts` belongs to someone else. Installing it will not give you this template.
+
+1. Set your package name, author, repository URLs and funding links in `package.json`. Update the README badges and license attribution as appropriate.
+2. Use Node.js 24 and the pnpm version pinned in `package.json`.
+3. Replace `shouldBe200` in `src/index.ts` and its test with your public API.
 
 ```sh
-# npm
-npm install starter-ts
-
-# bun
-bun add starter-ts
-
-# pnpm
-pnpm install starter-ts
+pnpm install
+pnpm run check
+pnpm run check:package
 ```
 
-### Import and use
-
-```ts
-// ESM
-import { shouldBe200 } from 'starter-ts'
-
-console.log(shouldBe200) // 200
-```
+The last command builds the library and runs publint against the packed files. It catches missing JavaScript and declaration files even when tests importing the source pass.
 
 ## Releasing
 
@@ -88,7 +71,7 @@ so a `git push` on its own never publishes anything.
 
 1. Go to **Actions → Release → Run workflow** and give it the version to ship, e.g. `0.2.0`.
 2. [`.github/workflows/release.yml`](.github/workflows/release.yml) verifies the version,
-   lints/type-checks/tests, then lets [changelogen](https://github.com/unjs/changelogen) write
+   runs the tests and package checks, then lets [changelogen](https://github.com/unjs/changelogen) write
    the changelog, bump `package.json`, commit and tag `v<version>`. It pushes that commit and
    tag, creates the GitHub release, and publishes to npm with a short-lived
    [OIDC](https://docs.npmjs.com/generating-provenance-statements) token and `--provenance`.
@@ -100,7 +83,7 @@ Locally, `pnpm run release:check <version>` validates a version against `package
 
 One-time setup: publish the package once by hand (npm only offers a trusted publisher for a
 package that already exists), then on npmjs.com enable **Settings → Publishing access → Trusted
-Publishing** for `namesmt/starter-ts` with the workflow filename `release.yml`.
+Publishing** for your GitHub owner and repository with the workflow filename `release.yml`.
 
 ## Roadmap
 
@@ -112,17 +95,9 @@ Publishing** for `namesmt/starter-ts` with the workflow filename `release.yml`.
 
 <!-- Badges -->
 
-[npm-version-src]: https://img.shields.io/npm/v/starter-ts?labelColor=18181B&color=F0DB4F
-[npm-version-href]: https://npmjs.com/package/starter-ts
-[npm-downloads-src]: https://img.shields.io/npm/dm/starter-ts?labelColor=18181B&color=F0DB4F
-[npm-downloads-href]: https://npmjs.com/package/starter-ts
 [codecov-src]: https://img.shields.io/codecov/c/gh/namesmt/starter-ts/main?labelColor=18181B&color=F0DB4F
 [codecov-href]: https://codecov.io/gh/namesmt/starter-ts
 [license-src]: https://img.shields.io/github/license/namesmt/starter-ts.svg?labelColor=18181B&color=F0DB4F
 [license-href]: https://github.com/namesmt/starter-ts/blob/main/LICENSE
-[bundlejs-src]: https://img.shields.io/bundlejs/size/starter-ts?labelColor=18181B&color=F0DB4F
-[bundlejs-href]: https://bundlejs.com/?q=starter-ts
-[jsDocs-src]: https://img.shields.io/badge/Check_out-jsDocs.io---?labelColor=18181B&color=F0DB4F
-[jsDocs-href]: https://www.jsdocs.io/package/starter-ts
 [TypeDoc-src]: https://img.shields.io/badge/Check_out-TypeDoc---?labelColor=18181B&color=F0DB4F
 [TypeDoc-href]: https://namesmt.github.io/starter-ts/

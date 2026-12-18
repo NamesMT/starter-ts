@@ -28,6 +28,7 @@ pnpm run test:types        # tsc --noEmit
 pnpm run quickcheck        # lint + test:types — the fast local gate
 pnpm run check             # lint + test:types + vitest run --coverage — the release gate
 pnpm run build             # tsdown -> dist/index.mjs + dist/index.d.mts
+pnpm run check:package     # build, pack and verify entry points with publint
 pnpm exec vitest run       # one-shot test run (`pnpm test` watches instead)
 pnpm run release:check 0.2.0  # reject a version not greater than package.json's
 pnpm run release:preview   # print the changelog the next release would get
