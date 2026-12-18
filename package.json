@@ -51,15 +51,15 @@
     "@antfu/eslint-config": "^9.3.0",
     "@namesmt/utils": "^0.5.18",
     "@types/node": "^24.13.3",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "eslint": "^10.8.1",
     "lint-staged": "^17.3.0",
-    "semver": "^7.8.5",
+    "semver": "^7.8.6",
     "simple-git-hooks": "^2.13.1",
     "tsdown": "^0.23.0",
     "tsx": "^4.23.12",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"
