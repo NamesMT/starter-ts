@@ -102,6 +102,7 @@ One-time trusted-publisher setup is in the README.
 
 ## Gotchas
 
+- `prepack` runs `check:package` for local tarballs and releases. Publint inspects the npm file list with lifecycle scripts disabled to avoid recursively invoking the hook.
 - `dist/` is built, never committed — it is gitignored, but a stale copy may exist locally.
 - The release workflow's `changelogen --clean` aborts on a dirty `git status --porcelain`; ignored files such as `dist/` do not count.
 - The npm name `starter-ts` is owned by another user (`wengxiangmin`), so this repo cannot publish to npm as-is — rename the package (and the trusted publisher) before releasing.

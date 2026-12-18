@@ -37,12 +37,12 @@
     "quickcheck": "pnpm run lint && pnpm run test:types",
     "check": "node scripts/verify-release.mjs && pnpm run lint && pnpm run test:types && vitest run --coverage",
     "build": "tsdown",
-    "check:package": "pnpm run build && publint --strict",
+    "check:package": "pnpm run build && publint --strict --pack npm",
     "prerelease": "pnpm run check",
     "release:check": "node scripts/check-release-version.mjs",
     "release:preview": "pnpm dlx changelogen@latest",
     "prepare": "simple-git-hooks",
-    "prepublishOnly": "pnpm run check:package"
+    "prepack": "pnpm run check:package 1>&2"
   },
   "dependencies": {
     "consola": "^3.4.2",

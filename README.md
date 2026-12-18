@@ -60,7 +60,7 @@ pnpm run check
 pnpm run check:package
 ```
 
-The last command builds the library and runs publint against the packed files. It catches missing JavaScript and declaration files even when tests importing the source pass.
+The last command builds the library and runs publint against the npm file list. The `prepack` hook also runs this check for `npm pack`, `pnpm pack` and `npm publish`. It catches missing JavaScript and declaration files even when tests importing the source pass.
 
 ## Releasing
 
