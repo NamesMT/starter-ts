@@ -93,7 +93,7 @@ so a `git push` on its own never publishes anything.
    tag, creates the GitHub release, and publishes to npm with a short-lived
    [OIDC](https://docs.npmjs.com/generating-provenance-statements) token and `--provenance`.
 
-Tick **dry-run** to do everything up to the commit and stop there — nothing is written back.
+Tick **dry-run** to create the commit and tag locally and validate the release notes. Missing or empty notes stop the workflow before it pushes anything.
 
 Locally, `pnpm run release:check <version>` validates a version against `package.json`, and
 `pnpm run release:preview` prints the changelog the next release would get.

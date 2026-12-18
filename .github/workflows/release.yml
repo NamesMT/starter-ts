@@ -85,12 +85,15 @@ jobs:
           git tag --points-at HEAD | grep -qx "$TAG" || { echo "::error::changelogen did not create $TAG on a release commit"; exit 1; }
           test "$(node -p "require('./package.json').version")" = "$VERSION" || { echo "::error::package.json was not bumped to $VERSION"; exit 1; }
 
+      - name: Validate release notes
+        run: node scripts/release-notes.mjs "$VERSION" > "$RUNNER_TEMP/release-notes.md"
+
       - name: Push the commit and the tag
         if: ${{ !inputs.dry-run }}
         run: |
           # someone may have pushed while this ran: replay the release commit on top, then push
           for attempt in 1 2 3; do
-            git push --follow-tags && exit 0
+            git push --atomic origin HEAD "refs/tags/$TAG" && exit 0
             echo "push rejected (attempt $attempt) — rebasing on origin/main"
             git fetch --quiet origin main
             git rebase --autostash --quiet origin/main
@@ -105,14 +108,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # a process substitution would swallow a failure here, and empty
-          # notes still create a release — so check the body before using it
-          NOTES="$(mktemp)"
-          node scripts/release-notes.mjs "$VERSION" > "$NOTES"
-          test -s "$NOTES" || { echo "::error::the release notes for $VERSION came out empty"; exit 1; }
           gh release create "$TAG" \
             --title "$TAG" \
-            --notes-file "$NOTES"
+            --verify-tag --notes-file "$RUNNER_TEMP/release-notes.md"
 
       - name: Publish to npm
         if: ${{ !inputs.dry-run }}

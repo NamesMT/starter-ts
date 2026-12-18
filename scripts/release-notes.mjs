@@ -16,12 +16,10 @@ if (version.length === 0) {
 }
 
 const file = path.join(fileURLToPath(new URL('..', import.meta.url)), 'CHANGELOG.md')
-const lines = fs.readFileSync(file, 'utf8').split('\n')
-const heading = new RegExp(`^##\\s+v?${version.replace(/\./g, '\\.')}\\s*$`)
-// module scope: some repos enable e18e/prefer-static-regex, which flags a regex
-// literal that would be re-created on every callback invocation
+const lines = fs.readFileSync(file, 'utf8').split(/\r\n|\r|\n/)
+const heading = /^##\s+v?(\S+)\s*$/
 const nextHeading = /^##\s/
-const start = lines.findIndex(line => heading.test(line))
+const start = lines.findIndex(line => heading.exec(line)?.[1] === version)
 
 if (start === -1) {
   console.error(`[release] no "## v${version}" section in CHANGELOG.md`)
@@ -32,4 +30,10 @@ let end = lines.findIndex((line, index) => index > start && nextHeading.test(lin
 if (end === -1)
   end = lines.length
 
-process.stdout.write(`${lines.slice(start + 1, end).join('\n').trim()}\n`)
+const body = lines.slice(start + 1, end).join('\n').trim()
+if (!body) {
+  console.error(`[release] empty CHANGELOG.md section for ${version}`)
+  process.exit(1)
+}
+
+process.stdout.write(`${body}\n`)
