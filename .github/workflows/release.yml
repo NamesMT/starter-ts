@@ -63,11 +63,11 @@ jobs:
       - name: Use a recent npm (trusted publishing needs >= 11.5.1)
         run: npm install -g npm@latest
 
-      - name: Check the requested version
-        run: node scripts/check-release-version.mjs "$VERSION"
-
       - name: Install
         run: pnpm install --frozen-lockfile
+
+      - name: Check the requested version
+        run: node scripts/check-release-version.mjs "$VERSION"
 
       - name: Lint, types and tests
         run: pnpm run check

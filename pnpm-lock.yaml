@@ -194,6 +194,9 @@ importers:
       lint-staged:
         specifier: ^17.3.0
         version: 17.3.0
+      semver:
+        specifier: ^7.8.5
+        version: 7.8.5
       simple-git-hooks:
         specifier: ^2.13.1
         version: 2.13.1
