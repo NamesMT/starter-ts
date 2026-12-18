@@ -42,6 +42,8 @@ jobs:
     env:
       VERSION: ${{ inputs.version }}
       TAG: v${{ inputs.version }}
+      # The version check rejects build metadata, so only prereleases contain a hyphen.
+      PRERELEASE: ${{ contains(inputs.version, '-') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -108,14 +110,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "$TAG" \
+          gh release create "$TAG" --prerelease="$PRERELEASE" \
             --title "$TAG" \
             --verify-tag --notes-file "$RUNNER_TEMP/release-notes.md"
 
       - name: Publish to npm
         if: ${{ !inputs.dry-run }}
         run: |
-          npm publish --access public --provenance
+          tag_args=()
+          if [[ "$PRERELEASE" == true ]]; then tag_args=(--tag next); fi
+          npm publish --access public --provenance "${tag_args[@]}"
           # a trusted publisher can be configured to stage instead of publishing live, in which
           # case npm accepts the upload and holds it for approval. Verify, and say which it was.
           for attempt in 1 2 3 4 5 6; do
@@ -132,5 +136,9 @@ jobs:
           {
             echo "### $TAG$( [ "${{ inputs.dry-run }}" = "true" ] && echo ' (dry run)')"
             echo
+            if [[ "$PRERELEASE" == true ]]; then
+              echo "GitHub prerelease · npm tag \`next\`"
+              echo
+            fi
             echo "Package: \`$(node -p "require('./package.json').name")@$VERSION\`"
           } >> "$GITHUB_STEP_SUMMARY"
