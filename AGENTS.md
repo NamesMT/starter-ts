@@ -97,7 +97,7 @@ and it ships with the change, in the same commit.
 
 Manual and version-first: dispatch **Actions → Release → Run workflow** with the version.
 It gates on `pnpm run check` and a build, then changelogen bumps `package.json`, writes `CHANGELOG.md`, commits, tags `v<version>`, pushes, creates the GitHub release and publishes to npm over OIDC trusted publishing (a pushed tag publishes nothing).
-`dry-run` still performs the local changelog/bump/commit/tag and only skips push, release and publish.
+For a normal release, `dry-run` still performs the local changelog/bump/commit/tag and only skips push, release and publish. `publish-only` validates an existing release and skips the bump, commit, tag, push and GitHub release steps.
 One-time trusted-publisher setup is in the README.
 
 ## Gotchas
