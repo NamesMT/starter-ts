@@ -38,7 +38,7 @@ pnpm run prerelease        # alias of `pnpm run check`
 ## Structure
 
 - `src/index.ts` — the package entry (`source` in package.json; `exports`/`main` point at `dist/`).
-- `src/helpers/*` — internal helpers, imported as `#src/helpers/<name>.js`.
+- `src/helpers/*` — where internal helpers go, imported as `#src/helpers/<name>.js`.
 - `test/**` — mirrors `src/**`; test imports use the same alias with a `.js` suffix on `.ts` files.
 - `.github/workflows/` — `quickcheck` (lint + types, then a build), `test-and-codecov` (coverage),
   `typedoc` (GitHub Pages) and `release` (manual, see below). All are `workflow_dispatch`-only;
@@ -50,8 +50,6 @@ pnpm run prerelease        # alias of `pnpm run check`
 - ESLint (`@antfu/eslint-config`) owns lint and formatting; `lint-staged` runs `eslint --fix` on commit — run `pnpm run lint` before claiming a change is clean.
 - Comments are sparse — explain non-obvious intent, not mechanics.
 - ESM only: `"type": "module"` with an `import`-only `exports` map; do not add a CJS build.
-- `src/helpers/logger.ts` is excluded from coverage in `vitest.config.ts` — don't add coverage
-  tests for it (`test/helpers/logger.test.ts` is already a smoke test).
 
 ## How to work here
 

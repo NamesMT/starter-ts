@@ -5,7 +5,6 @@ export default defineConfig({
     coverage: {
       exclude: [
         ...configDefaults.coverage.exclude!,
-        'src/helpers/logger.ts',
         'tsdown.config.ts',
       ],
     },
