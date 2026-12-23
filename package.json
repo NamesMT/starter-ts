@@ -40,7 +40,7 @@
     "check:package": "pnpm run build && publint --strict --pack npm",
     "prerelease": "pnpm run check",
     "release:check": "node scripts/check-release-version.mjs",
-    "release:preview": "pnpm dlx changelogen@latest",
+    "release:preview": "changelogen",
     "prepare": "simple-git-hooks",
     "prepack": "pnpm run check:package 1>&2"
   },
@@ -53,6 +53,7 @@
     "@namesmt/utils": "^0.5.21",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^4.1.12",
+    "changelogen": "0.6.2",
     "eslint": "^10.17.0",
     "lint-staged": "^17.7.0",
     "publint": "^0.3.25",
