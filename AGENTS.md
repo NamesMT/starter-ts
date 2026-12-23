@@ -40,9 +40,9 @@ pnpm run prerelease        # alias of `pnpm run check`
 - `src/index.ts` — the package entry (`source` in package.json; `exports`/`main` point at `dist/`).
 - `src/helpers/*` — where internal helpers go, imported as `#src/helpers/<name>.js`.
 - `test/**` — mirrors `src/**`; test imports use the same alias with a `.js` suffix on `.ts` files.
-- `.github/workflows/` — `quickcheck` (lint + types, then a build), `test-and-codecov` (coverage),
-  `typedoc` (GitHub Pages) and `release` (manual, see below). All are `workflow_dispatch`-only;
-  uncomment their `push` blocks to make them automatic.
+- `.github/workflows/` — `quickcheck` (`check`, then a pack) runs on pushes to main and on pull requests.
+  `test-and-codecov` (coverage upload), `typedoc` (GitHub Pages) and `release` (see below) are manual;
+  uncomment the `push` block of the first two to make them automatic.
 
 ## Conventions
 
