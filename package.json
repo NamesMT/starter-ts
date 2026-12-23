@@ -44,10 +44,6 @@
     "prepare": "simple-git-hooks",
     "prepack": "pnpm run check:package 1>&2"
   },
-  "dependencies": {
-    "consola": "^3.4.2",
-    "std-env": "^4.3.0"
-  },
   "devDependencies": {
     "@antfu/eslint-config": "^9.5.1",
     "@namesmt/utils": "^0.5.21",
