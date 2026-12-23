@@ -1,12 +1,10 @@
-import { configDefaults, defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
     coverage: {
-      exclude: [
-        ...configDefaults.coverage.exclude!,
-        'tsdown.config.ts',
-      ],
+      // Without this, source files that no test imports are left out of the report.
+      include: ['src/**'],
     },
   },
 }) as ReturnType<typeof defineConfig>
