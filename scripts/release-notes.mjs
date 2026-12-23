@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Prints the CHANGELOG.md section for one version — the body of the GitHub release.
- * changelogen generates the content (`npx changelogen --release -r <version>`), this
+ * changelogen generates the content (`changelogen --release -r <version>`), this
  * only lifts the section back out for `gh release create --notes-file`.
  */
 import fs from 'node:fs'
