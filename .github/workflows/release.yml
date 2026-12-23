@@ -33,6 +33,8 @@ on:
         type: boolean
         default: false
 
+# This job can push to main and publish to npm, so it runs only locked code: tools come from
+# pnpm-lock.yaml, npm (trusted publishing needs >= 11.5.1) ships with Node, actions are pinned.
 permissions:
   contents: write
   id-token: write
@@ -52,24 +54,21 @@ jobs:
       PRERELEASE: ${{ contains(inputs.version, '-') }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # changelogen needs the tags and the history to build the changelog
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
           # never cache in a release build
           package-manager-cache: false
-
-      - name: Use a recent npm (trusted publishing needs >= 11.5.1)
-        run: npm install -g npm@latest
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -118,7 +117,7 @@ jobs:
           # failed commit — so set one, then assert the release actually happened
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          npx -y changelogen@latest --release -r "$VERSION" --no-github --clean --hideAuthorEmail
+          pnpm exec changelogen --release -r "$VERSION" --no-github --clean --hideAuthorEmail
           git tag --points-at HEAD | grep -qx "$TAG" || { echo "::error::changelogen did not create $TAG on a release commit"; exit 1; }
           test "$(node -p "require('./package.json').version")" = "$VERSION" || { echo "::error::package.json was not bumped to $VERSION"; exit 1; }
 
